@@ -4,3 +4,4 @@ a simple wifi and bluetooth manager created for wayland
 **this app doesnt work yet, its in beta**      
 **this app was written by an idiot, expect spaghetti code**        
 i will add more when app is closer to working, so probably around start of 2027
+if you have any questions suggestions etc, message me on discord - "hejaho"
