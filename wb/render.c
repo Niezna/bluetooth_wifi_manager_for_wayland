@@ -1,6 +1,5 @@
-#include "main.c"
+
 #include "declaration.h"
-#include "other.c"
 // init frequently used colors
 a_color c = {
     .a_outline = {0, 0, 0, 255},
@@ -34,16 +33,16 @@ a_object b = {
 
 void render_process(a_render *r, a_object *b, a_color *c){
 
-    set_color(a_render, &c.fill);
+    set_color(a_render, &c->fill);
     SDL_RenderFillRect(r->renderer, b->square);
-    set_color(a_render, &c.outline);
-    SDL_RenderRect(r->renderer, &b.square);
-    set_color(a_render, &c.fill);
-    SDL_RenderFillRect(my_app->renderer, &b.square2);
-    set_color(a_render, &c.background);
+    set_color(a_render, &c->outline);
+    SDL_RenderRect(r->renderer, &b->square);
+    set_color(a_render, &c->fill);
+    SDL_RenderFillRect(my_app->renderer, &b->square2);
+    set_color(a_render, &c->background);
     SDL_RenderClear(r->renderer);
-    set_color(a_render, &c.outline);
-    SDL_RenderRect(r->renderer, &b.square2);
+    set_color(a_render, &c->outline);
+    SDL_RenderRect(r->renderer, &b->square2);
 }
 
 
@@ -52,14 +51,14 @@ void render_process(a_render *r, a_object *b, a_color *c){
 void _render_loop(a_render *r, a_object *b, color *c ){
     int running = 1;
     while (running > 0){
-        running = lookforevents(a_object *b,);
+        running = lookforevents(&b);
         if (running = wifi) {
             //to do
         }
         else if (running = bluetooth){
             //to do
         }
-        render_process(a_render *r, a_object *b, a_color *c);
+        render_process(&r, &b, &c);
     }
 
 }
@@ -96,8 +95,8 @@ void write_text(a_object *b, a_render *r, a_text_color *ctext, a_text{
     (SDL_Color){ctext.a, ctext.b, ctext.c, ctext.alfa};
     SDL_Texture *text_texture = SDL_CreateTextureFromSurface(r->renderer, text_surface);
     SDL_FRect text_rect = {
-    *square[2], // to do
-    *square[3], //to do
+    *square[2], // to do - calculate the middle of the square/rect and put the text there
+    *square[3], //to do - calculate the middle of the square/rect and put the text there
     text_surface->w,
     text_surface->h
     }
@@ -106,4 +105,5 @@ void write_text(a_object *b, a_render *r, a_text_color *ctext, a_text{
     text_texture,
     NULL,10, 10,
     &text_rect
+    )
 }

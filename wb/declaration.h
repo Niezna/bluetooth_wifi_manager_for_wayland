@@ -39,9 +39,9 @@ void render_process(a_render *r, a_object *b);
 
 //look for events declaring
 int lookforevents(a_object *b);
-void _render_loop(a_render *r, a_object *b, );
+void _render_loop(a_render *r, a_object *b, color *c);
 // declaration of function that will set color (if it wasnt obvious)
-void set_color(a_render *r, SDL_Color *color);
+void set_color(a_render *r, SDL_Color *c, object *b);
 // declaration of write text function
 void a_render(a_render *r, a_object *b, );
 // declaration of function that will set color (if it wasnt obvious)
@@ -50,6 +50,8 @@ void write_text(a_object *b, a_render *r, a_text_color *ctext, a_text *wtext);
 int is_inside(object *r);
 //actual rendering
 void render_process(a_render *r, a_object *b, a_color *c);
-//init and quit
+//quit
 void quit(a_render *r);
+//init
+
 #endif
