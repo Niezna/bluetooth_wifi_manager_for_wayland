@@ -1,11 +1,11 @@
 #include "declaration.h"
-int is_inside(object *r){
+int is_inside(a_object *b){
         float mouse_x;
         float mouse_y;
         SDL_GetMouseState(&mouse_x, &mouse_y);
         SDL_FPoint mouse = {mouse_x, mouse_y};
-        if(SDL_PointInRectFloat(&mouse, &b->square)) return 0;
-        if(SDL_PointInRectFloat(&mouse, &b->square2)) return 1;
+        if(SDL_PointInRectFloat(&mouse, &b->wifi_square)) return 0;
+        if(SDL_PointInRectFloat(&mouse, &b->bluetooth_square)) return 1;
         return -1;
 
 
