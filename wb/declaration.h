@@ -15,7 +15,8 @@ typedef struct {
 //common colors used declaration and init
 typedef struct {
     SDL_Color a_outline;
-    SDL_Color a_fill;
+    SDL_Color a_fillwifi;
+    SDL_Color a_fillbluetooth;
     SDL_Color a_background;
     SDL_Color a_bl;
     SDL_Color a_wf;
@@ -28,7 +29,7 @@ typedef struct {
 } a_object;
 
 //look for events declaring
-int lookforevents(a_object *b, SDL_Event event);
+int lookforevents(a_object *b, SDL_Event *event);
 void _render_loop(a_render *r, a_object *b, SDL_Color *ctext, a_color *c);
 // declaration of function that will set color (if it wasnt obvious)
 void set_color(a_render *r, SDL_Color *c);
